@@ -201,29 +201,37 @@ export default async function AboutSection() {
               while sharpening my skills with TypeScript and exploring tools
               that help me create better products.
             </p>
-            <div className="mt-auto flex items-end justify-between">
-              <p className="text-[10.5px] text-white/78 uppercase">
+            <div className="mt-auto flex flex-col gap-3 pt-3 sm:flex-row sm:items-end sm:justify-between">
+              <p className="text-[10.5px] font-medium tracking-wider text-white/78 uppercase">
                 my primary tools
               </p>
-              <div className="mt-0.5 flex gap-1 rounded-xl border-[0.01px] border-white/31 bg-white/27 px-[4.5px] py-[3.5px]">
+              <ul className="dock" aria-label="My primary tools">
                 {TOOL_ITEMS.map(({ icon, label }, i) => (
-                  <div
-                    key={i}
-                    className="rounded-md border-white/45 bg-white/18 p-[5.2px]"
-                  >
-                    <div className="relative size-[12.5px] overflow-hidden">
-                      <Image
-                        src={icon}
-                        alt={`${label} image`}
-                        fill
-                        sizes="13px"
-                        draggable={false}
-                        className="pointer-events-none object-cover select-none"
-                      />
-                    </div>
-                  </div>
+                  <li key={i} className="dock-item">
+                    <button
+                      type="button"
+                      aria-label={label}
+                      className="dock-btn"
+                    >
+                      <span className="dock-label" role="tooltip">
+                        {label}
+                      </span>
+                      <span className="dock-tile">
+                        <span className="relative size-3.5">
+                          <Image
+                            src={icon}
+                            alt=""
+                            fill
+                            sizes="14px"
+                            draggable={false}
+                            className="pointer-events-none object-contain drop-shadow-xs select-none"
+                          />
+                        </span>
+                      </span>
+                    </button>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </div>
         </div>
