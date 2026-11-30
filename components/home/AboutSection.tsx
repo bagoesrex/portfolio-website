@@ -201,7 +201,7 @@ export default async function AboutSection() {
               while sharpening my skills with TypeScript and exploring tools
               that help me create better products.
             </p>
-            <div className="mt-auto flex flex-col gap-3 pt-3 sm:flex-row sm:items-end sm:justify-between">
+            <div className="mt-auto flex items-end justify-between gap-2">
               <p className="text-[10.5px] font-medium tracking-wider text-white/78 uppercase">
                 my primary tools
               </p>
