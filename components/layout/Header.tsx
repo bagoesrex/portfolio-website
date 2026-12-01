@@ -29,7 +29,7 @@ export default function Header() {
                     href={item.href}
                     aria-current={isActive ? "page" : undefined}
                     className={cn(
-                      "block rounded-full px-4 py-2 text-sm font-medium tracking-tight transition-all duration-200 sm:text-[15px]",
+                      "focus-visible:ring-ring block rounded-full px-4 py-2 text-sm font-medium tracking-tight transition-all duration-200 focus-visible:ring-2 focus-visible:outline-none sm:text-[15px]",
                       isActive
                         ? "bg-foreground/10 text-foreground font-semibold shadow-2xs dark:bg-white/15"
                         : "text-muted-foreground hover:bg-foreground/5 hover:text-foreground dark:hover:bg-white/5",

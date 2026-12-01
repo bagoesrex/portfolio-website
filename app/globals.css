@@ -267,6 +267,7 @@
   margin: 0;
   border: none;
   background: transparent;
+  text-decoration: none;
   cursor: pointer;
   display: flex;
   align-items: flex-end;

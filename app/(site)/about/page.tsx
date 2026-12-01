@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <PageTransition>
-      <main className="min-h-[105vh]">
+      <main id="main-content" className="min-h-[105vh]">
         <IntroSection />
       </main>
     </PageTransition>

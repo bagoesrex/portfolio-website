@@ -19,7 +19,7 @@ export default function ProjectsPage() {
 
   return (
     <PageTransition>
-      <main>
+      <main id="main-content">
         <MaxWidthWrapper className="space-y-6.5 pt-28 pb-10">
           <div className="space-y-4">
             <h1 className="text-[28px] font-[490] tracking-[-2px]">Projects</h1>
@@ -39,7 +39,7 @@ export default function ProjectsPage() {
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex gap-4"
+                    className="focus-visible:ring-ring flex gap-4 rounded-md focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
                   >
                     <div className={cn("size-fit rounded-md p-3", IconBg)}>
                       <div className="relative h-9.25 min-w-9.25">

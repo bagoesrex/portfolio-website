@@ -21,7 +21,7 @@ export default function UsesPage() {
 
   return (
     <PageTransition>
-      <main>
+      <main id="main-content">
         <MaxWidthWrapper className="space-y-6.5 pt-28 pb-20">
           <div className="space-y-4">
             <h1 className="text-[28px] font-[490] tracking-[-2px]">
@@ -35,7 +35,7 @@ export default function UsesPage() {
             <h2 className="text-[21.5px] font-[640] tracking-tighter">
               Everyday
             </h2>
-            <div className="grid grid-cols-2 border-t border-l border-gray-300 text-center select-none md:grid-cols-3">
+            <div className="grid grid-cols-2 border-t border-l border-gray-300 text-center md:grid-cols-3">
               {everydayTools.map((tool, i) => (
                 <div
                   key={i}
@@ -65,12 +65,12 @@ export default function UsesPage() {
                   </div>
                   <div className="flex flex-wrap justify-center gap-2">
                     {tool.tags?.map((tag, i) => (
-                      <div
+                      <span
                         key={i}
                         className="bg-primary/5 size-fit rounded-4xl px-2.5 py-0.5 text-[10px] md:text-xs"
                       >
-                        <p>{tag}</p>
-                      </div>
+                        {tag}
+                      </span>
                     ))}
                   </div>
                 </div>
@@ -81,14 +81,14 @@ export default function UsesPage() {
             <h2 className="text-[21.5px] font-[640] tracking-tighter">
               Software
             </h2>
-            <div className="grid grid-cols-3 border-t border-l border-gray-300 text-center select-none md:grid-cols-5">
+            <div className="grid grid-cols-3 border-t border-l border-gray-300 text-center md:grid-cols-5">
               {softwareTools.map((tool, i) => (
                 <div key={i} className="group">
                   <a
                     href={tool.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex min-h-25 flex-col items-center gap-2 border-r border-b border-gray-300 px-4 py-5"
+                    className="focus-visible:ring-ring flex min-h-25 flex-col items-center gap-2 border-r border-b border-gray-300 px-4 py-5 focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset"
                   >
                     <div className="relative size-8">
                       <Image
@@ -113,18 +113,18 @@ export default function UsesPage() {
               ))}
             </div>
           </div>
-          <div className="space-y-5">
+          <div id="coding" className="scroll-mt-24 space-y-5">
             <h2 className="text-[21.5px] font-[640] tracking-tighter">
               Coding
             </h2>
-            <div className="grid grid-cols-3 border-t border-l border-gray-300 text-center select-none md:grid-cols-5">
+            <div className="grid grid-cols-3 border-t border-l border-gray-300 text-center md:grid-cols-5">
               {codingTools.map((tool, i) => (
                 <div key={i} className="group">
                   <a
                     href={tool.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex min-h-25 flex-col items-center gap-2 border-r border-b border-gray-300 px-4 py-5"
+                    className="focus-visible:ring-ring flex min-h-25 flex-col items-center gap-2 border-r border-b border-gray-300 px-4 py-5 focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset"
                   >
                     <div className="relative size-8">
                       <Image

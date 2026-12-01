@@ -10,7 +10,7 @@ export default function QuotesSection() {
         <div className="pointer-events-none flex items-center justify-center select-none">
           <Image
             src={"/images/about/edward.webp"}
-            alt={"Exuivalent Exchange Image"}
+            alt={"Equivalent Exchange illustration"}
             width={500}
             height={500}
             draggable={false}

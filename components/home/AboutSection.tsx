@@ -85,7 +85,7 @@ async function RecentFavoriteCard() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`View ${recentFavorite.name} by ${recentFavorite.artist} on Last.fm`}
-            className="group/link mt-auto flex items-center gap-1.5 font-semibold text-green-500"
+            className="group/link focus-visible:ring-ring mt-auto flex w-fit items-center gap-1.5 rounded-xs font-semibold text-green-500 focus-visible:ring-2 focus-visible:outline-none"
           >
             <span className="text-[10.5px] group-hover/link:underline">
               View track
@@ -172,13 +172,14 @@ export default function AboutSection() {
               Welcome to my corner on the internet :)
             </p>
             <Link
-              className="group/link flex items-center gap-1.5 font-semibold"
+              className="group/link flex w-fit items-center gap-1.5 rounded-xs font-semibold focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
               href="/about"
             >
-              <p className="text-[10.5px] group-hover/link:underline">
+              <span className="text-[10.5px] group-hover/link:underline">
                 My journey
-              </p>
+              </span>
               <ArrowUpRight
+                aria-hidden="true"
                 className="mt-0.5 mr-0.5 duration-200 group-hover/link:-mt-0.5 group-hover/link:ml-0.5"
                 size={9}
               />
@@ -204,18 +205,9 @@ export default function AboutSection() {
               A small collection of notes about development, design, and ideas
               worth remembering.
             </p>
-            <Link
-              className="group/link flex items-center gap-1.5 font-bold"
-              href="/"
-            >
-              <p className="text-[10.5px] group-hover/link:underline">
-                Read my logs
-              </p>
-              <ArrowUpRight
-                className="mt-0.5 mr-0.5 duration-200 group-hover/link:-mt-0.5 group-hover/link:ml-0.5"
-                size={9}
-              />
-            </Link>
+            <span className="mt-auto text-[10.5px] font-bold text-black/65">
+              Logs — coming soon
+            </span>
           </div>
           <div className="col-span-2 flex min-h-35 flex-col gap-3 rounded-xl bg-mauve-600 p-4.5">
             <p className="text-sm font-semibold text-white">
@@ -233,9 +225,9 @@ export default function AboutSection() {
               <ul className="dock" aria-label="My primary tools">
                 {TOOL_ITEMS.map(({ icon, label }, i) => (
                   <li key={i} className="dock-item">
-                    <button
-                      type="button"
-                      aria-label={label}
+                    <Link
+                      href="/uses#coding"
+                      aria-label={`${label} — view in Uses`}
                       className="dock-btn"
                     >
                       <span className="dock-label" role="tooltip">
@@ -253,7 +245,7 @@ export default function AboutSection() {
                           />
                         </span>
                       </span>
-                    </button>
+                    </Link>
                   </li>
                 ))}
               </ul>

@@ -7,7 +7,7 @@ import PageTransition from "@/components/layout/PageTransition";
 export default function HomePage() {
   return (
     <PageTransition>
-      <main>
+      <main id="main-content">
         <HeroSection />
         <AboutSection />
         <ProjectsSection />
