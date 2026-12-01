@@ -72,7 +72,7 @@ export default async function AboutSection() {
                   src="/images/about/me.webp"
                   alt="Me"
                   fill
-                  sizes="28px"
+                  sizes="400px"
                   draggable={false}
                   className="pointer-events-none object-cover select-none"
                 />
