@@ -18,10 +18,13 @@ export default function HeroSection() {
                   Bagus Rahmawan
                 </p>
 
-                <h1 className="font-architects-daughter absolute top-0 left-0 text-xl leading-none font-bold tracking-[3.1px] whitespace-nowrap transition-all duration-400 group-hover:top-8 md:text-2xl">
+                <h1 className="font-architects-daughter absolute top-0 left-0 translate-y-0 text-xl leading-none font-bold tracking-[3.1px] whitespace-nowrap transition-transform duration-400 group-hover:translate-y-8 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 md:text-2xl">
                   Bagus Rahmawan
                 </h1>
-                <p className="font-architects-daughter absolute top-8 left-0 text-xl leading-none font-bold tracking-[3.3px] whitespace-nowrap transition-all duration-400 group-hover:top-0 md:text-2xl">
+                <p
+                  aria-hidden="true"
+                  className="font-architects-daughter absolute top-0 left-0 translate-y-8 text-xl leading-none font-bold tracking-[3.3px] whitespace-nowrap transition-transform duration-400 group-hover:translate-y-0 motion-reduce:transition-none motion-reduce:group-hover:translate-y-8 md:text-2xl"
+                >
                   @bagoesrex
                 </p>
               </div>

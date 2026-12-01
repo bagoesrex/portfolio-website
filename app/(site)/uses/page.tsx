@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import MaxWidthWrapper from "@/components/layout/MaxWidthWrapper";
 import PageTransition from "@/components/layout/PageTransition";
+import ToolGrid from "@/components/uses/ToolGrid";
 import { LAYOUT } from "@/config/layout";
 import { TOOLS } from "@/data/tools";
 import { cn } from "@/lib/utils";
@@ -15,10 +16,6 @@ export const metadata: Metadata = {
 };
 
 export default function UsesPage() {
-  const everydayTools = [...TOOLS.everyday];
-  const softwareTools = [...TOOLS.software];
-  const codingTools = [...TOOLS.coding];
-
   return (
     <PageTransition>
       <main id="main-content">
@@ -36,9 +33,9 @@ export default function UsesPage() {
               Everyday
             </h2>
             <div className="grid grid-cols-2 border-t border-l border-gray-300 text-center md:grid-cols-3">
-              {everydayTools.map((tool, i) => (
+              {TOOLS.everyday.map((tool, i) => (
                 <div
-                  key={i}
+                  key={tool.name}
                   className="flex min-h-40 flex-col items-center gap-2 border-r border-b border-gray-300 px-4 py-5"
                 >
                   <div className="relative size-20">
@@ -64,9 +61,9 @@ export default function UsesPage() {
                     </p>
                   </div>
                   <div className="flex flex-wrap justify-center gap-2">
-                    {tool.tags?.map((tag, i) => (
+                    {tool.tags?.map((tag) => (
                       <span
-                        key={i}
+                        key={tag}
                         className="bg-primary/5 size-fit rounded-4xl px-2.5 py-0.5 text-[10px] md:text-xs"
                       >
                         {tag}
@@ -81,73 +78,13 @@ export default function UsesPage() {
             <h2 className="text-[21.5px] font-[640] tracking-tighter">
               Software
             </h2>
-            <div className="grid grid-cols-3 border-t border-l border-gray-300 text-center md:grid-cols-5">
-              {softwareTools.map((tool, i) => (
-                <div key={i} className="group">
-                  <a
-                    href={tool.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="focus-visible:ring-ring flex min-h-25 flex-col items-center gap-2 border-r border-b border-gray-300 px-4 py-5 focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset"
-                  >
-                    <div className="relative size-8">
-                      <Image
-                        src={tool.icon}
-                        alt={`${tool.name} Image`}
-                        fill
-                        sizes="32px"
-                        draggable={false}
-                        className={cn(
-                          "pointer-events-none scale-95 object-contain drop-shadow-[0_0_5.5px_rgba(0,0,0,0.19)] duration-400 ease-out select-none group-hover:scale-103 group-hover:rotate-3",
-                          tool.className,
-                        )}
-                      />
-                    </div>
-                    <div>
-                      <h3 className="border-b-2 border-dotted text-xs font-semibold capitalize duration-400 group-hover:border-solid group-hover:border-black md:text-sm">
-                        {tool.name}
-                      </h3>
-                    </div>
-                  </a>
-                </div>
-              ))}
-            </div>
+            <ToolGrid tools={TOOLS.software} />
           </div>
           <div id="coding" className="scroll-mt-24 space-y-5">
             <h2 className="text-[21.5px] font-[640] tracking-tighter">
               Coding
             </h2>
-            <div className="grid grid-cols-3 border-t border-l border-gray-300 text-center md:grid-cols-5">
-              {codingTools.map((tool, i) => (
-                <div key={i} className="group">
-                  <a
-                    href={tool.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="focus-visible:ring-ring flex min-h-25 flex-col items-center gap-2 border-r border-b border-gray-300 px-4 py-5 focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset"
-                  >
-                    <div className="relative size-8">
-                      <Image
-                        src={tool.icon}
-                        alt={`${tool.name} Image`}
-                        fill
-                        sizes="32px"
-                        draggable={false}
-                        className={cn(
-                          "pointer-events-none scale-95 object-contain drop-shadow-[0_0_5.5px_rgba(0,0,0,0.19)] duration-400 ease-out select-none group-hover:scale-103 group-hover:rotate-3",
-                          tool.className,
-                        )}
-                      />
-                    </div>
-                    <div>
-                      <h3 className="border-b-2 border-dotted text-xs font-semibold capitalize duration-400 group-hover:border-solid group-hover:border-black md:text-sm">
-                        {tool.name}
-                      </h3>
-                    </div>
-                  </a>
-                </div>
-              ))}
-            </div>
+            <ToolGrid tools={TOOLS.coding} />
           </div>
         </MaxWidthWrapper>
         <hr

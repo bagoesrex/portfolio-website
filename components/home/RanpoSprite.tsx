@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 import {
   FRAME_INTERVAL_MS,
@@ -10,27 +11,10 @@ import {
   getNextFrameIndex,
 } from "./hero-animation.mjs";
 
-const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
-
-function subscribeToReducedMotion(onChange: () => void) {
-  const mediaQuery = window.matchMedia(REDUCED_MOTION_QUERY);
-  mediaQuery.addEventListener("change", onChange);
-
-  return () => mediaQuery.removeEventListener("change", onChange);
-}
-
-function getReducedMotionSnapshot() {
-  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
-}
-
 export default function RanpoSprite() {
   const [isHovered, setIsHovered] = useState(false);
   const [frameIndex, setFrameIndex] = useState(0);
-  const prefersReducedMotion = useSyncExternalStore(
-    subscribeToReducedMotion,
-    getReducedMotionSnapshot,
-    () => false,
-  );
+  const prefersReducedMotion = usePrefersReducedMotion();
   const activeFrames = isHovered ? HOVER_FRAMES : IDLE_FRAMES;
   const activeFrame = activeFrames[frameIndex];
 

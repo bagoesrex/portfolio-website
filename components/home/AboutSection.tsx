@@ -90,11 +90,12 @@ async function RecentFavoriteCard() {
             <span className="text-[10.5px] group-hover/link:underline">
               View track
             </span>
-            <ArrowUpRight
+            <span
               aria-hidden="true"
-              className="mt-0.5 mr-0.5 duration-200 group-hover/link:-mt-0.5 group-hover/link:ml-0.5"
-              size={9}
-            />
+              className="inline-flex transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover/link:transform-none"
+            >
+              <ArrowUpRight size={9} />
+            </span>
           </a>
         </>
       ) : (
@@ -102,7 +103,7 @@ async function RecentFavoriteCard() {
           Weekly listening data is unavailable.
         </p>
       )}
-      <div className="absolute -right-9 -bottom-13 z-10 size-30 overflow-hidden rounded-full bg-black duration-500 group-hover/card:-right-6.5 group-hover/card:-bottom-6.5">
+      <div className="absolute right-0 bottom-0 z-10 size-30 translate-x-9 translate-y-13 overflow-hidden rounded-full bg-black transition-transform duration-500 group-hover/card:translate-x-6.5 group-hover/card:translate-y-6.5 motion-reduce:transition-none motion-reduce:group-hover/card:translate-x-9 motion-reduce:group-hover/card:translate-y-13">
         <div className="flex size-full items-center justify-center">
           <div className="relative size-14.5 overflow-hidden rounded-full">
             <Image
@@ -178,11 +179,12 @@ export default function AboutSection() {
               <span className="text-[10.5px] group-hover/link:underline">
                 My journey
               </span>
-              <ArrowUpRight
+              <span
                 aria-hidden="true"
-                className="mt-0.5 mr-0.5 duration-200 group-hover/link:-mt-0.5 group-hover/link:ml-0.5"
-                size={9}
-              />
+                className="inline-flex transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover/link:transform-none"
+              >
+                <ArrowUpRight size={9} />
+              </span>
             </Link>
           </div>
           <div className="group/card relative flex min-h-35 flex-col gap-2.5 overflow-hidden rounded-xl border border-gray-200 bg-white p-4.5">

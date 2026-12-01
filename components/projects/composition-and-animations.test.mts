@@ -1,0 +1,69 @@
+import assert from "node:assert/strict";
+import { test } from "bun:test";
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+
+function read(relPath: string) {
+  return readFileSync(path.join(process.cwd(), relPath), "utf8");
+}
+
+test("ProjectCard and ToolGrid eliminate duplicated card and grid markup", () => {
+  assert.equal(
+    existsSync(path.join(process.cwd(), "components/projects/ProjectCard.tsx")),
+    true,
+  );
+  assert.equal(
+    existsSync(path.join(process.cwd(), "components/uses/ToolGrid.tsx")),
+    true,
+  );
+
+  const homeProjects = read("components/home/ProjectsSection.tsx");
+  const projectsPage = read("app/(site)/projects/page.tsx");
+  const usesPage = read("app/(site)/uses/page.tsx");
+
+  assert.match(homeProjects, /<ProjectCard\b/);
+  assert.match(projectsPage, /<ProjectCard\b/);
+  assert.match(projectsPage, /headingAs="h2"/);
+  assert.match(usesPage, /<ToolGrid\b/);
+});
+
+test("usePrefersReducedMotion is shared and ToleToleMusicBox removes hidden pin button", () => {
+  assert.equal(
+    existsSync(path.join(process.cwd(), "lib/use-prefers-reduced-motion.ts")),
+    true,
+  );
+
+  const ranpo = read("components/home/RanpoSprite.tsx");
+  const tole = read("components/about/ToleToleMusicBox.tsx");
+
+  assert.match(ranpo, /usePrefersReducedMotion/);
+  assert.match(tole, /usePrefersReducedMotion/);
+  assert.equal(/subscribeToReducedMotion/.test(ranpo), false);
+  assert.equal(/subscribeToReducedMotion/.test(tole), false);
+  assert.equal(/toggle-pinned/.test(tole), false);
+});
+
+test("UI transitions avoid transition-all and layout properties", () => {
+  for (const file of [
+    "components/home/HeroSection.tsx",
+    "components/home/AboutSection.tsx",
+    "components/layout/Header.tsx",
+    "components/ui/button.tsx",
+    "components/projects/ProjectCard.tsx",
+  ]) {
+    assert.equal(/\btransition-all\b/.test(read(file)), false, file);
+  }
+
+  const hero = read("components/home/HeroSection.tsx");
+  const about = read("components/home/AboutSection.tsx");
+
+  assert.equal(/group-hover:top-/.test(hero), false);
+  assert.equal(/group-hover\/card:-right-/.test(about), false);
+  assert.equal(/group-hover\/link:-mt-/.test(about), false);
+});
+
+test("globals.css isolates app-header view transition backdrop blur", () => {
+  const css = read("app/globals.css");
+  assert.match(css, /::view-transition-old\(app-header\)/);
+  assert.match(css, /::view-transition-new\(app-header\)/);
+});
