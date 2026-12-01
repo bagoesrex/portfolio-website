@@ -265,7 +265,7 @@
   width: calc(var(--tile) + (var(--gap-half) * 2));
   height: var(--tile);
   padding-inline: var(--gap-half);
-  cursor: pointer;
+  cursor: default;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -279,7 +279,7 @@
   border: none;
   background: transparent;
   text-decoration: none;
-  cursor: pointer;
+  cursor: default;
   display: flex;
   align-items: flex-end;
   justify-content: center;

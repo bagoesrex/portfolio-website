@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import { LAYOUT } from "@/config/layout";
 import { cn } from "@/lib/utils";
 import { getTopTrack } from "@/api/lastfm";
@@ -44,86 +43,9 @@ async function loadRecentFavorite() {
   }
 }
 
-function RecentFavoriteFallback() {
-  return (
-    <div
-      aria-busy="true"
-      aria-label="Loading recent favorite track"
-      className="flex flex-1 flex-col gap-2.5"
-    >
-      <div className="min-w-0 space-y-1.5 pr-8">
-        <div className="h-4 w-24 animate-pulse rounded bg-gray-200" />
-        <div className="h-3 w-32 animate-pulse rounded bg-gray-100" />
-        <div className="h-2.5 w-20 animate-pulse rounded bg-gray-100" />
-      </div>
-      <div className="mt-auto h-3 w-16 animate-pulse rounded bg-gray-100" />
-      <div className="absolute -right-9 -bottom-13 z-10 size-30 rounded-full bg-black" />
-    </div>
-  );
-}
-
-async function RecentFavoriteCard() {
+export default async function AboutSection() {
   const recentFavorite = await loadRecentFavorite();
 
-  return (
-    <>
-      {recentFavorite ? (
-        <>
-          <div className="min-w-0 pr-8">
-            <MarqueeText
-              text={recentFavorite.artist}
-              className="text-[14.5px] font-semibold"
-            />
-            <p className="truncate text-[11px]">{recentFavorite.name}</p>
-            <p className="-mt-0.5 text-[10px] text-gray-500">
-              {recentFavorite.playcount}{" "}
-              {recentFavorite.playcount === 1 ? "play" : "plays"} this week
-            </p>
-          </div>
-          <a
-            href={recentFavorite.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`View ${recentFavorite.name} by ${recentFavorite.artist} on Last.fm`}
-            className="group/link focus-visible:ring-ring mt-auto flex w-fit items-center gap-1.5 rounded-xs font-semibold text-green-500 focus-visible:ring-2 focus-visible:outline-none"
-          >
-            <span className="text-[10.5px] group-hover/link:underline">
-              View track
-            </span>
-            <span
-              aria-hidden="true"
-              className="inline-flex transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover/link:translate-none"
-            >
-              <ArrowUpRight size={9} />
-            </span>
-          </a>
-        </>
-      ) : (
-        <p className="max-w-36 text-xs leading-5 text-gray-500">
-          Weekly listening data is unavailable.
-        </p>
-      )}
-      <div className="absolute right-0 bottom-0 z-10 size-30 translate-x-9 translate-y-13 overflow-hidden rounded-full bg-black transition-transform duration-500 group-hover/card:translate-x-6.5 group-hover/card:translate-y-6.5 motion-reduce:transition-none motion-reduce:group-hover/card:translate-x-9 motion-reduce:group-hover/card:translate-y-13">
-        <div className="flex size-full items-center justify-center">
-          <div className="relative size-14.5 overflow-hidden rounded-full">
-            <Image
-              src={recentFavorite?.imageUrl ?? "/images/placeholder.svg"}
-              alt={
-                recentFavorite?.imageUrl ? `${recentFavorite.name} artwork` : ""
-              }
-              fill
-              sizes="58px"
-              draggable={false}
-              className="pointer-events-none object-cover select-none"
-            />
-          </div>
-        </div>
-      </div>
-    </>
-  );
-}
-
-export default function AboutSection() {
   return (
     <section id="about">
       <MaxWidthWrapper className="space-y-5 pt-10 pb-5">
@@ -195,9 +117,61 @@ export default function AboutSection() {
                 <SiSpotify aria-hidden="true" size={19} />
               </span>
             </div>
-            <Suspense fallback={<RecentFavoriteFallback />}>
-              <RecentFavoriteCard />
-            </Suspense>
+            {recentFavorite ? (
+              <>
+                <div className="min-w-0 pr-8">
+                  <MarqueeText
+                    text={recentFavorite.artist}
+                    className="text-[14.5px] font-semibold"
+                  />
+                  <p className="truncate text-[11px]">{recentFavorite.name}</p>
+                  <p className="-mt-0.5 text-[10px] text-gray-500">
+                    {recentFavorite.playcount}{" "}
+                    {recentFavorite.playcount === 1 ? "play" : "plays"} this
+                    week
+                  </p>
+                </div>
+                <a
+                  href={recentFavorite.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View ${recentFavorite.name} by ${recentFavorite.artist} on Last.fm`}
+                  className="group/link focus-visible:ring-ring mt-auto flex w-fit items-center gap-1.5 rounded-xs font-semibold text-green-500 focus-visible:ring-2 focus-visible:outline-none"
+                >
+                  <span className="text-[10.5px] group-hover/link:underline">
+                    View track
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover/link:translate-none"
+                  >
+                    <ArrowUpRight size={9} />
+                  </span>
+                </a>
+              </>
+            ) : (
+              <p className="max-w-36 text-xs leading-5 text-gray-500">
+                Weekly listening data is unavailable.
+              </p>
+            )}
+            <div className="absolute right-0 bottom-0 z-10 size-30 translate-x-9 translate-y-13 overflow-hidden rounded-full bg-black transition-transform duration-500 group-hover/card:translate-x-6.5 group-hover/card:translate-y-6.5 motion-reduce:transition-none motion-reduce:group-hover/card:translate-x-9 motion-reduce:group-hover/card:translate-y-13">
+              <div className="flex size-full items-center justify-center">
+                <div className="relative size-14.5 overflow-hidden rounded-full">
+                  <Image
+                    src={recentFavorite?.imageUrl ?? "/images/placeholder.svg"}
+                    alt={
+                      recentFavorite?.imageUrl
+                        ? `${recentFavorite.name} artwork`
+                        : ""
+                    }
+                    fill
+                    sizes="58px"
+                    draggable={false}
+                    className="pointer-events-none object-cover select-none"
+                  />
+                </div>
+              </div>
+            </div>
           </div>
           <div className="col-span-2 flex min-h-35 flex-col gap-3 rounded-xl bg-yellow-200 p-4.5 md:col-span-1">
             <p className="text-sm leading-snug font-bold">
@@ -225,11 +199,12 @@ export default function AboutSection() {
                 my primary tools
               </p>
               <ul className="dock" aria-label="My primary tools">
-                {TOOL_ITEMS.map(({ icon, label }, i) => (
-                  <li key={i} className="dock-item">
-                    <Link
-                      href="/uses#coding"
-                      aria-label={`${label} — view in Uses`}
+                {TOOL_ITEMS.map(({ icon, label }) => (
+                  <li key={label} className="dock-item">
+                    <span
+                      tabIndex={0}
+                      role="img"
+                      aria-label={label}
                       className="dock-btn"
                     >
                       <span className="dock-label" role="tooltip">
@@ -247,7 +222,7 @@ export default function AboutSection() {
                           />
                         </span>
                       </span>
-                    </Link>
+                    </span>
                   </li>
                 ))}
               </ul>

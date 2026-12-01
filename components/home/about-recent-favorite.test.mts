@@ -3,18 +3,15 @@ import { test } from "bun:test";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-test("AboutSection wraps recent favorite in Suspense instead of awaiting at section level", () => {
+test("AboutSection awaits recent favorite on the server without Suspense loading fallback", () => {
   const source = readFileSync(
     path.join(process.cwd(), "components/home/AboutSection.tsx"),
     "utf8",
   );
 
-  assert.equal(
-    /export default async function AboutSection/.test(source),
-    false,
-    "AboutSection should not be an async blocking component",
-  );
-  assert.match(source, /<Suspense\b/);
+  assert.match(source, /export default async function AboutSection/);
+  assert.equal(/<Suspense\b/.test(source), false);
+  assert.equal(/RecentFavoriteFallback/.test(source), false);
 });
 
 test("next.config.ts enables optimizePackageImports for icon barrels", () => {

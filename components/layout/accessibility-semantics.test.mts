@@ -21,13 +21,14 @@ test("RootLayout provides skip link and all routes define #main-content", () => 
   }
 });
 
-test("AboutSection uses valid link children, no circular logs link, and Link in tools dock", () => {
+test("AboutSection uses valid link children, no circular logs link, and non-redirecting tools dock", () => {
   const about = read("components/home/AboutSection.tsx");
 
   assert.equal(/<Link\b[^>]*>(?:(?!<\/Link>)[\s\S])*?<p\b/.test(about), false);
   assert.equal(/href="\/"/.test(about), false);
+  assert.equal(/\/uses/.test(about), false);
   assert.equal(/<button\b/.test(about), false);
-  assert.match(about, /href="\/uses#coding"/);
+  assert.match(about, /className="dock-btn"/);
 });
 
 test("IntroSection renders SOCIAL_LINKS once with aria-hidden icons and fixed copy", () => {
