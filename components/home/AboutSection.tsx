@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { LAYOUT } from "@/config/layout";
 import { cn } from "@/lib/utils";
 import { getTopTrack } from "@/api/lastfm";
@@ -43,9 +44,85 @@ async function loadRecentFavorite() {
   }
 }
 
-export default async function AboutSection() {
+function RecentFavoriteFallback() {
+  return (
+    <div
+      aria-busy="true"
+      aria-label="Loading recent favorite track"
+      className="flex flex-1 flex-col gap-2.5"
+    >
+      <div className="min-w-0 space-y-1.5 pr-8">
+        <div className="h-4 w-24 animate-pulse rounded bg-gray-200" />
+        <div className="h-3 w-32 animate-pulse rounded bg-gray-100" />
+        <div className="h-2.5 w-20 animate-pulse rounded bg-gray-100" />
+      </div>
+      <div className="mt-auto h-3 w-16 animate-pulse rounded bg-gray-100" />
+      <div className="absolute -right-9 -bottom-13 z-10 size-30 rounded-full bg-black" />
+    </div>
+  );
+}
+
+async function RecentFavoriteCard() {
   const recentFavorite = await loadRecentFavorite();
 
+  return (
+    <>
+      {recentFavorite ? (
+        <>
+          <div className="min-w-0 pr-8">
+            <MarqueeText
+              text={recentFavorite.artist}
+              className="text-[14.5px] font-semibold"
+            />
+            <p className="truncate text-[11px]">{recentFavorite.name}</p>
+            <p className="-mt-0.5 text-[10px] text-gray-500">
+              {recentFavorite.playcount}{" "}
+              {recentFavorite.playcount === 1 ? "play" : "plays"} this week
+            </p>
+          </div>
+          <a
+            href={recentFavorite.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`View ${recentFavorite.name} by ${recentFavorite.artist} on Last.fm`}
+            className="group/link mt-auto flex items-center gap-1.5 font-semibold text-green-500"
+          >
+            <span className="text-[10.5px] group-hover/link:underline">
+              View track
+            </span>
+            <ArrowUpRight
+              aria-hidden="true"
+              className="mt-0.5 mr-0.5 duration-200 group-hover/link:-mt-0.5 group-hover/link:ml-0.5"
+              size={9}
+            />
+          </a>
+        </>
+      ) : (
+        <p className="max-w-36 text-xs leading-5 text-gray-500">
+          Weekly listening data is unavailable.
+        </p>
+      )}
+      <div className="absolute -right-9 -bottom-13 z-10 size-30 overflow-hidden rounded-full bg-black duration-500 group-hover/card:-right-6.5 group-hover/card:-bottom-6.5">
+        <div className="flex size-full items-center justify-center">
+          <div className="relative size-14.5 overflow-hidden rounded-full">
+            <Image
+              src={recentFavorite?.imageUrl ?? "/images/placeholder.svg"}
+              alt={
+                recentFavorite?.imageUrl ? `${recentFavorite.name} artwork` : ""
+              }
+              fill
+              sizes="58px"
+              draggable={false}
+              className="pointer-events-none object-cover select-none"
+            />
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export default function AboutSection() {
   return (
     <section id="about">
       <MaxWidthWrapper className="space-y-5 pt-10 pb-5">
@@ -57,7 +134,7 @@ export default async function AboutSection() {
           </p>
         </div>
         <div className="grid grid-cols-2 gap-3.5 md:grid-cols-3">
-          <div className="min-min-h-35 relative flex flex-col justify-between rounded-xl bg-blue-200 p-4.5">
+          <div className="relative flex min-h-35 flex-col justify-between rounded-xl bg-blue-200 p-4.5">
             <div className="h-1 w-17 rounded-md bg-white/45"></div>
             <div className="size-fit self-end rounded-full bg-yellow-400 px-2 py-1">
               <p className="text-xs">About me</p>
@@ -72,8 +149,7 @@ export default async function AboutSection() {
                   src="/images/about/me.webp"
                   alt="Me"
                   fill
-                  sizes="350px"
-                  priority
+                  sizes="28px"
                   draggable={false}
                   className="pointer-events-none object-cover select-none"
                 />
@@ -116,60 +192,9 @@ export default async function AboutSection() {
                 <SiSpotify aria-hidden="true" size={19} />
               </span>
             </div>
-            {recentFavorite ? (
-              <>
-                <div className="min-w-0 pr-8">
-                  <MarqueeText
-                    text={recentFavorite.artist}
-                    className="text-[14.5px] font-semibold"
-                  />
-                  <p className="truncate text-[11px]">{recentFavorite.name}</p>
-                  <p className="-mt-0.5 text-[10px] text-gray-500">
-                    {recentFavorite.playcount}{" "}
-                    {recentFavorite.playcount === 1 ? "play" : "plays"} this
-                    week
-                  </p>
-                </div>
-                <a
-                  href={recentFavorite.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`View ${recentFavorite.name} by ${recentFavorite.artist} on Last.fm`}
-                  className="group/link mt-auto flex items-center gap-1.5 font-semibold text-green-500"
-                >
-                  <span className="text-[10.5px] group-hover/link:underline">
-                    View track
-                  </span>
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="mt-0.5 mr-0.5 duration-200 group-hover/link:-mt-0.5 group-hover/link:ml-0.5"
-                    size={9}
-                  />
-                </a>
-              </>
-            ) : (
-              <p className="max-w-36 text-xs leading-5 text-gray-500">
-                Weekly listening data is unavailable.
-              </p>
-            )}
-            <div className="absolute -right-9 -bottom-13 z-10 size-30 overflow-hidden rounded-full bg-black duration-500 group-hover/card:-right-6.5 group-hover/card:-bottom-6.5">
-              <div className="flex size-full items-center justify-center">
-                <div className="relative size-14.5 overflow-hidden rounded-full">
-                  <Image
-                    src={recentFavorite?.imageUrl ?? "/images/placeholder.svg"}
-                    alt={
-                      recentFavorite?.imageUrl
-                        ? `${recentFavorite.name} artwork`
-                        : ""
-                    }
-                    fill
-                    sizes="250px"
-                    draggable={false}
-                    className="pointer-events-none object-cover select-none"
-                  />
-                </div>
-              </div>
-            </div>
+            <Suspense fallback={<RecentFavoriteFallback />}>
+              <RecentFavoriteCard />
+            </Suspense>
           </div>
           <div className="col-span-2 flex min-h-35 flex-col gap-3 rounded-xl bg-yellow-200 p-4.5 md:col-span-1">
             <p className="text-sm leading-snug font-bold">

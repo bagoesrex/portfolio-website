@@ -1,14 +1,8 @@
 import type { Metadata } from "next";
-import {
-  Architects_Daughter,
-  Geist,
-  Geist_Mono,
-  Inter,
-} from "next/font/google";
+import { Architects_Daughter, Inter } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -21,16 +15,6 @@ const architectsDaughter = Architects_Daughter({
   weight: "400",
   display: "swap",
   variable: "--font-architects-daughter",
-});
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
@@ -80,17 +64,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={cn(
         "h-full",
         "antialiased",
-        geistSans.variable,
-        geistMono.variable,
         architectsDaughter.variable,
         "font-sans",
         inter.variable,
       )}
     >
-      <body className="flex min-h-full min-w-sm flex-col overflow-x-hidden">
+      <body className="flex min-h-full flex-col overflow-x-hidden">
         <Header />
         {children}
-        <Footer />
       </body>
     </html>
   );
