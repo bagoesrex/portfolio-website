@@ -92,7 +92,7 @@ async function RecentFavoriteCard() {
             </span>
             <span
               aria-hidden="true"
-              className="inline-flex transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover/link:transform-none"
+              className="inline-flex transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover/link:translate-none"
             >
               <ArrowUpRight size={9} />
             </span>
@@ -181,7 +181,7 @@ export default function AboutSection() {
               </span>
               <span
                 aria-hidden="true"
-                className="inline-flex transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover/link:transform-none"
+                className="inline-flex transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover/link:translate-none"
               >
                 <ArrowUpRight size={9} />
               </span>

@@ -62,8 +62,27 @@ test("UI transitions avoid transition-all and layout properties", () => {
   assert.equal(/group-hover\/link:-mt-/.test(about), false);
 });
 
-test("globals.css isolates app-header view transition backdrop blur", () => {
+test("globals.css isolates app-header view transition backdrop blur and respects reduced motion for marquee", () => {
   const css = read("app/globals.css");
   assert.match(css, /::view-transition-old\(app-header\)/);
   assert.match(css, /::view-transition-new\(app-header\)/);
+  assert.match(css, /@layer utilities\s*\{[\s\S]*?\.animate-marquee/);
+});
+
+test("reduced-motion overrides cover RanpoSprite hover, AboutSection arrow translate, and package.json test script", () => {
+  const about = read("components/home/AboutSection.tsx");
+  const ranpo = read("components/home/RanpoSprite.tsx");
+  const pkg = JSON.parse(read("package.json")) as {
+    scripts?: { test?: string };
+  };
+
+  assert.equal(
+    /motion-reduce:group-hover\/link:transform-none/.test(about),
+    false,
+  );
+  assert.match(about, /motion-reduce:group-hover\/link:translate-none/);
+  assert.match(ranpo, /motion-reduce:transition-none/);
+  assert.match(ranpo, /motion-reduce:hover:scale-100/);
+  assert.match(ranpo, /motion-reduce:hover:rotate-0/);
+  assert.equal(pkg.scripts?.test, "bun test");
 });
