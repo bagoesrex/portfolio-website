@@ -47,6 +47,7 @@ test("UI transitions avoid transition-all and layout properties", () => {
   for (const file of [
     "components/home/HeroSection.tsx",
     "components/home/AboutSection.tsx",
+    "components/home/RecentFavoriteCard.tsx",
     "components/layout/Header.tsx",
     "components/ui/button.tsx",
     "components/projects/ProjectCard.tsx",
@@ -55,11 +56,11 @@ test("UI transitions avoid transition-all and layout properties", () => {
   }
 
   const hero = read("components/home/HeroSection.tsx");
-  const about = read("components/home/AboutSection.tsx");
+  const card = read("components/home/RecentFavoriteCard.tsx");
 
   assert.equal(/group-hover:top-/.test(hero), false);
-  assert.equal(/group-hover\/card:-right-/.test(about), false);
-  assert.equal(/group-hover\/link:-mt-/.test(about), false);
+  assert.equal(/group-hover\/card:-right-/.test(card), false);
+  assert.equal(/group-hover\/link:-mt-/.test(card), false);
 });
 
 test("globals.css isolates app-header view transition backdrop blur and respects reduced motion for marquee", () => {

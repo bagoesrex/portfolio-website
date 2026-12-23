@@ -1,12 +1,11 @@
 import { LAYOUT } from "@/config/layout";
 import { cn } from "@/lib/utils";
-import { getTopTrack } from "@/api/lastfm";
+import { Suspense } from "react";
 import MaxWidthWrapper from "../layout/MaxWidthWrapper";
 import Image from "next/image";
-import { SiSpotify } from "react-icons/si";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import MarqueeText from "./MarqueeText";
+import RecentFavoriteCard from "./RecentFavoriteCard";
 
 const TOOL_ITEMS = [
   {
@@ -35,17 +34,7 @@ const TOOL_ITEMS = [
   },
 ];
 
-async function loadRecentFavorite() {
-  try {
-    return await getTopTrack("7day");
-  } catch {
-    return null;
-  }
-}
-
-export default async function AboutSection() {
-  const recentFavorite = await loadRecentFavorite();
-
+export default function AboutSection() {
   return (
     <section id="about">
       <MaxWidthWrapper className="space-y-5 pt-10 pb-5">
@@ -109,70 +98,16 @@ export default async function AboutSection() {
               </span>
             </Link>
           </div>
-          <div className="group/card relative flex min-h-35 flex-col gap-2.5 overflow-hidden rounded-xl border border-gray-200 bg-white p-4.5">
-            <div className="flex items-center justify-between text-green-500">
-              <p className="text-xs font-semibold uppercase">recent favorite</p>
-              <span>
-                <span className="sr-only">Spotify</span>
-                <SiSpotify aria-hidden="true" size={19} />
-              </span>
-            </div>
-            {recentFavorite ? (
-              <>
-                <div className="min-w-0 pr-8">
-                  <MarqueeText
-                    text={recentFavorite.artist}
-                    className="text-[14.5px] font-semibold"
-                  />
-                  <p className="truncate text-[11px]">{recentFavorite.name}</p>
-                  <p className="-mt-0.5 text-[10px] text-gray-500">
-                    {recentFavorite.playcount}{" "}
-                    {recentFavorite.playcount === 1 ? "play" : "plays"} this
-                    week
-                  </p>
-                </div>
-                <a
-                  href={recentFavorite.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`View ${recentFavorite.name} by ${recentFavorite.artist} on Last.fm`}
-                  className="group/link focus-visible:ring-ring mt-auto flex w-fit items-center gap-1.5 rounded-xs font-semibold text-green-500 focus-visible:ring-2 focus-visible:outline-none"
-                >
-                  <span className="text-[10.5px] group-hover/link:underline">
-                    View track
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="inline-flex transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover/link:translate-none"
-                  >
-                    <ArrowUpRight size={9} />
-                  </span>
-                </a>
-              </>
-            ) : (
-              <p className="max-w-36 text-xs leading-5 text-gray-500">
-                Weekly listening data is unavailable.
-              </p>
-            )}
-            <div className="absolute right-0 bottom-0 z-10 size-30 translate-x-9 translate-y-13 overflow-hidden rounded-full bg-black transition-transform duration-500 group-hover/card:translate-x-6.5 group-hover/card:translate-y-6.5 motion-reduce:transition-none motion-reduce:group-hover/card:translate-x-9 motion-reduce:group-hover/card:translate-y-13">
-              <div className="flex size-full items-center justify-center">
-                <div className="relative size-14.5 overflow-hidden rounded-full">
-                  <Image
-                    src={recentFavorite?.imageUrl ?? "/images/placeholder.svg"}
-                    alt={
-                      recentFavorite?.imageUrl
-                        ? `${recentFavorite.name} artwork`
-                        : ""
-                    }
-                    fill
-                    sizes="58px"
-                    draggable={false}
-                    className="pointer-events-none object-cover select-none"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
+          <Suspense
+            fallback={
+              <div
+                aria-hidden="true"
+                className="min-h-35 rounded-xl border border-gray-200 bg-white"
+              />
+            }
+          >
+            <RecentFavoriteCard />
+          </Suspense>
           <div className="col-span-2 flex min-h-35 flex-col gap-3 rounded-xl bg-yellow-200 p-4.5 md:col-span-1">
             <p className="text-sm leading-snug font-bold">
               Thoughts, experiments, and things I learn along the way.

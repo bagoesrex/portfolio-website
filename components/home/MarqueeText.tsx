@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
 
 interface MarqueeTextProps {
@@ -17,6 +18,8 @@ export default function MarqueeText({
   const containerRef = useRef<HTMLDivElement>(null);
   const measureRef = useRef<HTMLSpanElement>(null);
   const [isOverflow, setIsOverflow] = useState(false);
+  const reducedMotion = usePrefersReducedMotion();
+  const showMarquee = isOverflow && !reducedMotion;
 
   useEffect(() => {
     const checkOverflow = () => {
@@ -41,7 +44,7 @@ export default function MarqueeText({
       ref={containerRef}
       className={cn(
         "relative w-full overflow-hidden select-none",
-        isOverflow && [
+        showMarquee && [
           "[mask-image:linear-gradient(to_right,transparent_0%,black_16px,black_calc(100%-16px),transparent_100%)]",
           "[-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_16px,black_calc(100%-16px),transparent_100%)]",
         ],
@@ -58,10 +61,10 @@ export default function MarqueeText({
         {text}
       </span>
 
-      {isOverflow ? (
+      {showMarquee ? (
         <>
           <div
-            className="animate-marquee flex w-max shrink-0 hover:[animation-play-state:paused] motion-reduce:animate-none"
+            className="animate-marquee flex w-max shrink-0 hover:[animation-play-state:paused]"
             style={{ animationDuration: `${speedSeconds}s` }}
           >
             <span className="pr-8 whitespace-nowrap">{text}</span>
@@ -80,7 +83,7 @@ export default function MarqueeText({
           />
         </>
       ) : (
-        <p className="whitespace-nowrap">{text}</p>
+        <p className="truncate">{text}</p>
       )}
     </div>
   );

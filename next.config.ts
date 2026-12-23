@@ -5,16 +5,16 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "lastfm.freetls.fastly.net",
+        hostname: "i.scdn.co",
         port: "",
-        pathname: "/i/u/**",
+        pathname: "/image/**",
         search: "",
       },
       {
         protocol: "https",
-        hostname: "lastfm-img.freetls.fastly.net",
+        hostname: "is1-ssl.mzstatic.com",
         port: "",
-        pathname: "/i/u/**",
+        pathname: "/image/thumb/**",
         search: "",
       },
     ],
