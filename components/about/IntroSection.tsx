@@ -24,11 +24,12 @@ export default function IntroSection() {
                 thoughtful digital experiences.
               </p>
               <p className="block text-sm md:text-base">
-                I’m 21 years old, based in{" "}
+                I also love exploring tech beyond the web, especially{" "}
                 <span className="font-architects-daughter text-[15.9px] font-bold tracking-[0.9px] md:text-[17.2px]">
-                  Semarang, Indonesia
+                  Android
                 </span>
-                , with TypeScript being one of my favorite technologies.
+                . I’m active in modding groups on Telegram, where I swap tips
+                with others who love tinkering with their phones.
               </p>
             </div>
             <div className="order-3 flex gap-2.5 self-center md:order-none md:self-start">
