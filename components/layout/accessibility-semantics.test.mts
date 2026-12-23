@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "bun:test";
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import sitemap from "../../app/sitemap.ts";
+import { NAV_ITEMS } from "../../config/navigation.ts";
 
 function read(relPath: string) {
   return readFileSync(path.join(process.cwd(), relPath), "utf8");
@@ -16,9 +18,15 @@ test("RootLayout provides skip link and all routes define #main-content", () => 
     "app/(site)/about/page.tsx",
     "app/(site)/projects/page.tsx",
     "app/(site)/uses/page.tsx",
+    "app/(site)/photos/page.tsx",
   ]) {
     assert.match(read(pagePath), /<main\b[^>]*id="main-content"/, pagePath);
   }
+});
+
+test("Photos follows Uses and has a single canonical sitemap entry", () => {
+  assert.deepEqual(NAV_ITEMS.slice(-2).map(({href}) => href), ["/uses", "/photos"]);
+  assert.equal(sitemap().filter(({url}) => url === "https://bagoesrex.com/photos").length, 1);
 });
 
 test("AboutSection uses valid link children, no circular logs link, and non-redirecting tools dock", () => {

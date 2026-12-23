@@ -20,4 +20,8 @@ export const NAV_ITEMS = [
     href: "/uses",
     label: "Uses",
   },
+  {
+    href: "/photos",
+    label: "Photos",
+  },
 ] as const satisfies readonly NavigationItem[];
