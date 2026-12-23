@@ -82,6 +82,37 @@ for (const name of ["broken.jpg", "notes.txt", "1.webp"]) {
   });
 }
 
+test("missing archived originals cannot renumber published photos", async () => {
+  await image().toFile(join(dir, "a.jpg"));
+  await image(120).toFile(join(dir, "b.jpg"));
+  await optimizePhotos(root);
+  const before = await snapshot(dir);
+  const map = join(root, ".photos-local/map.json");
+  const originalMap = await fs.readFile(map);
+  await fs.unlink(join(root, ".photos-local/originals/a.jpg"));
+  await assert.rejects(optimizePhotos(root), /File count changed/);
+  assert.deepEqual(await snapshot(dir), before);
+  assert.deepEqual(await fs.readFile(map), originalMap);
+});
+
+test("an extra JPEG cannot turn a published sequence into originals", async () => {
+  for (const name of ["1.webp", "2.webp", "new.jpg"]) {
+    await image().toFile(join(dir, name));
+  }
+  const before = await snapshot(dir);
+  await assert.rejects(optimizePhotos(root), /Restore/);
+  assert.deepEqual(await snapshot(dir), before);
+});
+
+test("preserve a pending mapping from an interrupted run", async () => {
+  await image().toFile(join(dir, "photo.jpg"));
+  const pending = join(root, ".photos-local/pending.json");
+  await fs.mkdir(join(root, ".photos-local"));
+  await fs.writeFile(pending, "recovery data");
+  await assert.rejects(optimizePhotos(root), /Interrupted run/);
+  assert.equal(await fs.readFile(pending, "utf8"), "recovery data");
+});
+
 test("restore previous folder on failed publication", async () => {
   await image().toFile(join(dir, "test.jpg"));
   const before = await snapshot(dir);

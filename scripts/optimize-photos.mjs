@@ -60,10 +60,12 @@ export async function optimizePhotos(root) {
   const originals = join(local, "originals");
   const previous = join(local, "previous");
   const mapFile = join(local, "map.json");
+  const pending = join(local, "pending.json");
   await fs.mkdir(local, { recursive: true });
   const state = await fs.readdir(local);
   if (
     state.includes("previous") ||
+    state.includes("pending.json") ||
     state.some((name) => name.startsWith("stage-"))
   )
     throw new Error(`Interrupted run: inspect backups in ${local}`);
@@ -71,12 +73,27 @@ export async function optimizePhotos(root) {
   const repeat = state.includes("map.json");
   const source = repeat ? originals : dir;
   const names = await files(source);
-  if (!repeat && names.every((name) => /^\d+\.webp$/i.test(name)))
+  const old = repeat ? JSON.parse(await fs.readFile(mapFile, "utf8")) : [];
+  const numbered = names.filter((name) => /^\d+\.webp$/i.test(name));
+  if (repeat) {
+    await verify(
+      originals,
+      old.map((row) => [row.source, row.originalHash]),
+    );
+  } else if (
+    numbered.length === names.length ||
+    (numbered.length &&
+      numbered.every(
+        (name, index) => name.toLowerCase() === `${index + 1}.webp`,
+      ))
+  ) {
     throw new Error(
       `Restore your original photos in ${originals} and map.json before rerunning`,
     );
+  }
 
   const stage = await fs.mkdtemp(join(local, "stage-"));
+  let createdPending = false;
   try {
     const mapping = [];
     for (const [index, name] of names.entries()) {
@@ -109,19 +126,21 @@ export async function optimizePhotos(root) {
       });
     }
     await verify(originals, inputs);
-    const old = repeat ? JSON.parse(await fs.readFile(mapFile, "utf8")) : [];
     const expected = repeat
       ? old.map((row) => [row.output, row.outputHash])
       : inputs;
     await verify(dir, expected);
-    const pending = join(local, "pending.json");
-    await fs.writeFile(pending, JSON.stringify(mapping, null, 2));
+    await fs.writeFile(pending, JSON.stringify(mapping, null, 2), {
+      flag: "wx",
+    });
+    createdPending = true;
     await fs.rename(dir, previous);
     try {
       await verify(previous, expected);
       await fs.rename(stage, dir);
       try {
         await fs.rename(pending, mapFile);
+        createdPending = false;
       } catch (error) {
         await fs.rename(dir, stage);
         throw error;
@@ -132,6 +151,7 @@ export async function optimizePhotos(root) {
     }
     await fs.rm(previous, { recursive: true });
   } finally {
+    if (createdPending) await fs.rm(pending);
     await fs.rm(stage, { recursive: true, force: true });
   }
 }
