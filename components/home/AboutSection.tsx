@@ -116,9 +116,22 @@ export default function AboutSection() {
               A small collection of notes about development, design, and ideas
               worth remembering.
             </p>
-            <span className="mt-auto text-[10.5px] font-bold text-black/65">
-              Logs — coming soon
-            </span>
+            <a
+              href="https://github.com/bagoesrex/brain-dump/blob/main/README.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group/link mt-auto flex w-fit items-center gap-1.5 rounded-xs font-bold focus-visible:ring-2 focus-visible:ring-black focus-visible:outline-none"
+            >
+              <span className="text-[10.5px] group-hover/link:underline">
+                Read my logs
+              </span>
+              <span
+                aria-hidden="true"
+                className="inline-flex transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover/link:translate-none"
+              >
+                <ArrowUpRight size={9} />
+              </span>
+            </a>
           </div>
           <div className="col-span-2 flex min-h-35 flex-col gap-3 rounded-xl bg-mauve-600 p-4.5">
             <p className="text-sm font-semibold text-white">
