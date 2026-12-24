@@ -60,6 +60,6 @@ export const MORE_ITEMS = [
     href: "/manifest",
     label: "Manifest",
     icon: ScrollText,
-    description: "Principles I live by",
+    description: "Bucket list and learning goals",
   },
 ] as const satisfies readonly NavigationItem[];
