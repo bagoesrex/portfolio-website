@@ -3,7 +3,7 @@ import { test } from "bun:test";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import sitemap from "../../app/sitemap.ts";
-import { NAV_ITEMS } from "../../config/navigation.ts";
+import { MORE_ITEMS, NAV_ITEMS } from "../../config/navigation.ts";
 
 function read(relPath: string) {
   return readFileSync(path.join(process.cwd(), relPath), "utf8");
@@ -19,8 +19,25 @@ test("RootLayout provides skip link and all routes define #main-content", () => 
     "app/(site)/projects/page.tsx",
     "app/(site)/uses/page.tsx",
     "app/(site)/photos/page.tsx",
+    "app/(site)/favorites/page.tsx",
+    "app/(site)/manifest/page.tsx",
   ]) {
     assert.match(read(pagePath), /<main\b[^>]*id="main-content"/, pagePath);
+  }
+});
+
+test("Menu lists the five primary routes followed by both More routes", () => {
+  assert.deepEqual(
+    NAV_ITEMS.map((i) => i.href),
+    ["/", "/about", "/projects", "/uses", "/photos"],
+  );
+  assert.deepEqual(
+    MORE_ITEMS.map((i) => i.href),
+    ["/favorites", "/manifest"],
+  );
+  for (const item of [...NAV_ITEMS, ...MORE_ITEMS]) {
+    assert.ok(item.icon);
+    assert.ok(item.description.trim());
   }
 });
 
