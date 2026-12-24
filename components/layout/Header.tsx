@@ -72,32 +72,31 @@ function NavigationPanel({ pathname }: { pathname: string }) {
   useEffect(() => {
     if (!open) return;
     const desktop = window.matchMedia("(min-width: 48rem)");
+    const close = () => setOpen(false);
     function dismissOutside(event: Event) {
       if (
         event.target instanceof Node &&
         !trigger.current?.contains(event.target) &&
         !panel.current?.contains(event.target)
       ) {
-        setOpen(false);
+        close();
       }
     }
     function restoreFocus() {
-      setOpen(false);
+      close();
       trigger.current?.focus({ preventScroll: true });
     }
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") restoreFocus();
     }
-    document.addEventListener("pointerdown", dismissOutside);
-    document.addEventListener("focusin", dismissOutside);
-    document.addEventListener("keydown", onKeyDown);
-    desktop.addEventListener("change", restoreFocus);
-    return () => {
-      document.removeEventListener("pointerdown", dismissOutside);
-      document.removeEventListener("focusin", dismissOutside);
-      document.removeEventListener("keydown", onKeyDown);
-      desktop.removeEventListener("change", restoreFocus);
-    };
+    const controller = new AbortController();
+    const { signal } = controller;
+    document.addEventListener("pointerdown", dismissOutside, { signal });
+    document.addEventListener("focusin", dismissOutside, { signal });
+    document.addEventListener("keydown", onKeyDown, { signal });
+    window.addEventListener("popstate", close, { signal });
+    desktop.addEventListener("change", restoreFocus, { signal });
+    return () => controller.abort();
   }, [open]);
 
   return (
@@ -107,10 +106,7 @@ function NavigationPanel({ pathname }: { pathname: string }) {
         type="button"
         aria-expanded={open}
         aria-controls="navigation-panel"
-        onClick={() => {
-          if (!open) panel.current?.scrollTo(0, 0);
-          setOpen((value) => !value);
-        }}
+        onClick={() => setOpen((value) => !value)}
         className={cn(
           itemStyle,
           "flex min-h-11 cursor-pointer items-center gap-2 px-4 py-2 md:min-h-0 md:px-3",
