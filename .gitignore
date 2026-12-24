@@ -34,3 +34,4 @@ next-env.d.ts
 # agent's folder
 tasks/
 /.photos-local/
+.superpowers

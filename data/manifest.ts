@@ -11,17 +11,17 @@ export interface BucketItem {
 export const BUCKET_LIST: readonly BucketItem[] = [
   { title: "Buy a high-end gaming PC" },
   { title: "Buy a DJI Osmo 3" },
-  { title: "Get a PR merged into a major open-source project" },
-  { title: "Attend a tech conference" },
-  { title: "Earn $1,000", doneAt: "2024-01" },
-  { title: "Launch a product used by 1,000+ people" },
-  { title: "Get 100+ GitHub stars on my own open-source project" },
   {
     title: "Buy a laptop with an RTX-series GPU",
     doneAt: "2026-08",
   },
   { title: "Buy an M4 MacBook Air" },
-  { title: "Travel solo to several cities outside Java" },
+  { title: "Attend a tech conference" },
+  { title: "Earn $1,000", doneAt: "2024-01" },
+  { title: "Launch a product used by 1,000+ people" },
+  { title: "Get a PR merged into a major open-source project" },
+  { title: "Get 100+ GitHub stars on my own open-source project" },
+  { title: "Travel solo to several places outside Java" },
 ];
 
 export const LEARNING_GOALS: readonly {
