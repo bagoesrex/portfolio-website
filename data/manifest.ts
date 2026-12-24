@@ -1,5 +1,6 @@
 import type { IconType } from "react-icons";
-import { SiGo, SiRust } from "react-icons/si";
+import { SiRust } from "react-icons/si";
+import { TbInfinity } from "react-icons/tb";
 
 export interface BucketItem {
   title: string;
@@ -8,18 +9,19 @@ export interface BucketItem {
 }
 
 export const BUCKET_LIST: readonly BucketItem[] = [
+  { title: "Buy a high-end gaming PC" },
+  { title: "Buy a DJI Osmo 3" },
+  { title: "Get a PR merged into a major open-source project" },
+  { title: "Attend a tech conference" },
+  { title: "Earn $1,000", doneAt: "2024-01" },
+  { title: "Launch a product used by 1,000+ people" },
+  { title: "Get 100+ GitHub stars on my own open-source project" },
   {
-    title: "Photograph the coast at sunrise",
-    doneAt: "2025-01",
-    image: {
-      src: "/images/photos/4.webp",
-      alt: "Clear water along a rocky coast",
-    },
+    title: "Buy a laptop with an RTX-series GPU",
+    doneAt: "2026-08",
   },
-  { title: "Take an overnight train across Java" },
-  { title: "Publish my first portfolio", doneAt: "2025-06" },
-  { title: "Run a half marathon" },
-  { title: "Make a photo book for my friends" },
+  { title: "Buy an M4 MacBook Air" },
+  { title: "Travel solo to several cities outside Java" },
 ];
 
 export const LEARNING_GOALS: readonly {
@@ -30,14 +32,14 @@ export const LEARNING_GOALS: readonly {
 }[] = [
   {
     title: "Learn Rust",
-    description: "Build a command-line tool to organize my photos.",
+    description: "Dive into systems programming.",
     icon: SiRust,
-    iconClassName: "size-6 text-[#af471e] dark:text-[#ffa17c]",
+    iconClassName: "p-2 text-[#af471e] dark:text-[#ffa17c]",
   },
   {
-    title: "Learn Go",
-    description: "Write a small API for my portfolio.",
-    icon: SiGo,
-    iconClassName: "size-7.5 text-[#067c94] dark:text-[#62d7e8]",
+    title: "Learn DevOps",
+    description: "Automate testing and deployment with CI/CD.",
+    icon: TbInfinity,
+    iconClassName: "p-1.5 text-blue-700 dark:text-blue-300",
   },
 ];

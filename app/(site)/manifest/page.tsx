@@ -31,9 +31,13 @@ export default function ManifestPage() {
               {LEARNING_GOALS.map(
                 ({ title, description, icon: Icon, iconClassName }) => (
                   <li key={title} className="flex items-start gap-3">
-                    <span className="bg-foreground/7 mt-0.5 grid size-10 shrink-0 place-items-center rounded-lg dark:bg-white/10">
-                      <Icon aria-hidden="true" className={iconClassName} />
-                    </span>
+                    <Icon
+                      aria-hidden="true"
+                      className={cn(
+                        "mt-0.5 size-10 shrink-0 rounded-lg bg-current/10 dark:bg-current/15",
+                        iconClassName,
+                      )}
+                    />
                     <div className="min-w-0 space-y-1 wrap-anywhere">
                       <h3 className="font-semibold">{title}</h3>
                       <p className="text-muted-foreground text-xs font-[380] md:text-sm">

@@ -55,7 +55,7 @@ export default function BucketList({
                   </span>
                 )}
                 <div className="wrap-anywhere">
-                  {title}
+                  {doneAt ? <s>{title}</s> : title}
                   {doneAt && (
                     <time
                       dateTime={doneAt}
