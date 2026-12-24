@@ -21,7 +21,7 @@ export default function Header() {
   return (
     <header
       id="site-header"
-      className="border-border/40 bg-background/70 fixed inset-x-0 top-0 z-50 flex justify-center border-b px-4 py-3 backdrop-blur-md md:py-3.5"
+      className="border-border/40 bg-background/70 fixed inset-x-0 top-0 z-50 flex justify-end border-b px-4 py-3 backdrop-blur-md md:justify-center"
     >
       <nav
         aria-label="Main Navigation"
@@ -109,7 +109,7 @@ function NavigationPanel({ pathname }: { pathname: string }) {
         onClick={() => setOpen((value) => !value)}
         className={cn(
           itemStyle,
-          "flex min-h-11 cursor-pointer items-center gap-2 px-4 py-2 md:min-h-0 md:px-3",
+          "relative flex cursor-pointer items-center gap-2 px-4 py-2 after:absolute after:-inset-1 md:px-3 md:after:hidden",
           open || moreActive ? activeStyle : "hover:bg-foreground/5",
         )}
       >
@@ -129,7 +129,7 @@ function NavigationPanel({ pathname }: { pathname: string }) {
         id="navigation-panel"
         inert={!open}
         className={cn(
-          "bg-background border-border absolute top-full left-1/2 mt-2.5 max-h-[calc(100dvh-6rem)] w-[min(20rem,100vw-2rem)] -translate-x-1/2 overflow-y-auto overscroll-contain rounded-xl border p-1.5 shadow-lg md:right-0 md:left-auto md:translate-x-0",
+          "bg-background border-border absolute top-full right-0 mt-2.5 max-h-[calc(100dvh-6rem)] w-max max-w-[calc(100vw-3rem)] overflow-y-auto overscroll-contain rounded-xl border p-1.5 shadow-lg",
           "transition-[opacity,translate] motion-reduce:transition-none",
           timing,
           !open && "pointer-events-none -translate-y-1 opacity-0",
@@ -149,13 +149,13 @@ function NavigationPanel({ pathname }: { pathname: string }) {
                 onClick={() => setOpen(false)}
                 className={cn(
                   itemStyle,
-                  "flex items-center gap-3.5 px-3 py-2.5",
+                  "flex items-center gap-3 px-3 py-2.5",
                   active ? activeStyle : "hover:bg-foreground/5",
                 )}
               >
                 <Icon
                   aria-hidden="true"
-                  className="size-5 shrink-0"
+                  className="bg-foreground/7 size-9 shrink-0 rounded-lg p-2 dark:bg-white/10"
                   strokeWidth={1.75}
                 />
                 <span>
