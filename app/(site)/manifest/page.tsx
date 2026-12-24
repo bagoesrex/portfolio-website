@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function ManifestPage() {
   return (
     <PageTransition>
-      <main id="main-content">
+      <main id="main-content" className="min-h-[105vh]">
         <MaxWidthWrapper className="space-y-4 pt-28 pb-10">
           <h1 className="text-[28px] font-[490] tracking-[-2px]">Manifest</h1>
           <p className="text-sm md:text-base">Coming soon</p>

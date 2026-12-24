@@ -129,7 +129,7 @@ function NavigationPanel({ pathname }: { pathname: string }) {
         id="navigation-panel"
         inert={!open}
         className={cn(
-          "bg-background border-border absolute top-full right-0 mt-2.5 max-h-[calc(100dvh-6rem)] w-max max-w-[calc(100vw-3rem)] overflow-y-auto overscroll-contain rounded-xl border p-1.5 shadow-lg",
+          "bg-background border-border absolute top-full right-0 mt-2.5 max-h-[calc(100dvh-6rem)] w-max max-w-[calc(100vw-3rem)] space-y-1.5 overflow-y-auto overscroll-contain rounded-xl border p-1.5 shadow-lg md:space-y-2",
           "transition-[opacity,translate] motion-reduce:transition-none",
           timing,
           !open && "pointer-events-none -translate-y-1 opacity-0",

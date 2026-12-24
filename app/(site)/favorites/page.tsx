@@ -55,7 +55,7 @@ const artists = [
 export default function FavoritesPage() {
   return (
     <PageTransition>
-      <main id="main-content">
+      <main id="main-content" className="min-h-[105vh]">
         <MaxWidthWrapper className="space-y-6.5 pt-28 pb-10">
           <div className="space-y-4">
             <h1 className="text-[28px] font-[490] tracking-[-2px]">
