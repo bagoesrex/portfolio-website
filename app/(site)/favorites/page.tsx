@@ -19,7 +19,8 @@ const games = [
   {
     src: "/images/favorites/ori.webp",
     alt: "Ori and the Will of the Wisps",
-    className: "w-36 md:w-44",
+    className:
+      "w-36 drop-shadow-[0_0_2px_#071733] md:w-44 dark:drop-shadow-none",
   },
   {
     src: "/images/favorites/roblox.webp",
