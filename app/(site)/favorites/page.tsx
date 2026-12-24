@@ -14,18 +14,17 @@ const games = [
   {
     src: "/images/favorites/dying.webp",
     alt: "Dying Light",
-    className: "w-28 md:w-36 dark:hue-rotate-180 dark:invert",
-  },
-  {
-    src: "/images/favorites/ori.webp",
-    alt: "Ori and the Will of the Wisps",
-    className:
-      "w-36 drop-shadow-[0_0_2px_#071733] md:w-44 dark:drop-shadow-none",
+    className: "w-25 dark:hue-rotate-180 dark:invert",
   },
   {
     src: "/images/favorites/roblox.webp",
     alt: "Roblox",
-    className: "w-28 scale-125 md:w-36 dark:invert",
+    className: "w-25 dark:invert",
+  },
+  {
+    src: "/images/favorites/ori.webp",
+    alt: "Ori and the Will of the Wisps",
+    className: "w-25 scale-100 dark:drop-shadow-none",
   },
 ];
 
@@ -44,9 +43,9 @@ export default function FavoritesPage() {
           </div>
           <section className="space-y-5">
             <h2 className="text-[21.5px] font-[640] tracking-tighter">Games</h2>
-            <ul className="flex flex-wrap items-center gap-6">
+            <ul className="flex flex-wrap items-center gap-2">
               {games.map((game) => (
-                <li key={game.src} className="h-20 overflow-hidden md:h-28">
+                <li key={game.src} className="h-20 overflow-hidden">
                   <Image
                     src={game.src}
                     alt={game.alt}
