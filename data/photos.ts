@@ -16,8 +16,6 @@ import photo14 from "@/public/images/photos/14.webp";
 import photo15 from "@/public/images/photos/15.webp";
 import photo16 from "@/public/images/photos/16.webp";
 import photo17 from "@/public/images/photos/17.webp";
-import photo18 from "@/public/images/photos/18.webp";
-import photo19 from "@/public/images/photos/19.webp";
 
 export const PHOTOS: readonly { src: StaticImageData; alt: string }[] = [
   { src: photo1, alt: "Friends posing together under the trees" },
@@ -38,7 +36,7 @@ export const PHOTOS: readonly { src: StaticImageData; alt: string }[] = [
   },
   {
     src: photo8,
-    alt: "Group in white shirts and patterned scarves posing in a studio",
+    alt: "Four friends seated on bleachers beneath flags",
   },
   { src: photo9, alt: "Waves breaking over rocks beneath a blue sky" },
   { src: photo10, alt: "View from a ferry toward a yellow loading ramp" },
@@ -58,6 +56,4 @@ export const PHOTOS: readonly { src: StaticImageData; alt: string }[] = [
     alt: "Group gathered around a table in front of a whiteboard",
   },
   { src: photo17, alt: "Group selfie above a busy street" },
-  { src: photo18, alt: "Four friends seated on bleachers beneath flags" },
-  { src: photo19, alt: "Low-angle selfie under a metal roof" },
 ];
